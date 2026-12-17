@@ -8,6 +8,10 @@ version number is not a promise it can yet keep; the entries are.
 
 ## [Unreleased]
 
+### Changed
+
+- CI: the fancy-conformance pin moved v0.62.0 to v0.64.0 (CI checkout ref and `PINNED_SUITE_VERSION`). CI-only; no runtime change, nothing to do.
+
 ### Fixed
 
 - **`for_each` now says what a `results` entry looks like.** Each entry is
