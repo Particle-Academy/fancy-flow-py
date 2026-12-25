@@ -902,8 +902,12 @@ def _KIND_LITERALS() -> list[dict[str, Any]]:  # noqa: N802 - reads as a constan
                     "type": "expression",
                     "key": "expression",
                     "label": "Expression (advanced)",
-                    "example": "{{ { id: $json.id, name: $json.first + ' ' + $json.last } }}",
-                    "description": "Used when the mode above is set to one expression.",
+                    "example": "{{ $json.user }}",
+                    "description": (
+                        "Used when the mode above is set to one expression. It is one {{ path }}: "
+                        "object literals and operators are not evaluated. To build an object, use "
+                        "the fields mode."
+                    ),
                 },
             ],
         },
@@ -1214,7 +1218,12 @@ def _KIND_LITERALS() -> list[dict[str, Any]]:  # noqa: N802 - reads as a constan
                     "type": "expression",
                     "key": "args",
                     "label": "Arguments",
-                    "example": "{{ { query: $json.q } }}",
+                    "example": "{{ $json }}",
+                    "description": (
+                        "One {{ path }} to an object holding the arguments. Object literals are not "
+                        "evaluated: build the object in a transform step (fields mode) first, then "
+                        "point here."
+                    ),
                 },
             ],
         },
