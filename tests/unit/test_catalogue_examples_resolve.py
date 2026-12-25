@@ -36,7 +36,8 @@ PAYLOAD = dict.fromkeys(
 
 @pytest.mark.parametrize(("field", "example"), _examples().items())
 def test_every_expression_example_resolves(field: str, example: str) -> None:
-    assert example.startswith("{{ ") and example.endswith(" }}")
+    assert example.startswith("{{ ")
+    assert example.endswith(" }}")
     assert try_resolve_path(example[2:-2], {"in": PAYLOAD}).resolved, field
 
 

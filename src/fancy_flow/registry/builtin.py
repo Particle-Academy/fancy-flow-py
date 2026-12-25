@@ -1220,8 +1220,8 @@ def _KIND_LITERALS() -> list[dict[str, Any]]:  # noqa: N802 - reads as a constan
                     "label": "Arguments",
                     "example": "{{ $json }}",
                     "description": (
-                        "One {{ path }} to an object holding the arguments. Object literals are not "
-                        "evaluated: build the object in a transform step (fields mode) first, then "
+                        "One {{ path }} to an object holding the arguments. Object literals are "
+                        "not evaluated: build the object in a transform step (fields mode) first, then "
                         "point here."
                     ),
                 },
