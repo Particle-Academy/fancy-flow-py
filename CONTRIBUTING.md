@@ -216,8 +216,9 @@ Three, all tested and all recorded in `.ai/plans/fancy-flow-py.md`:
   `flow/kind-declaration-surface`, `flow/run-diagnostics` and
   `flow/workflow-props`, through that package's own
   Python loader, `fancy_conformance` (on pytest's `pythonpath` from the envelope
-  checkout; CI sets `PYTHONPATH` to its tag checkout).
-  A missing conformance checkout is a **failure**, never a skip.
+  checkout; CI sets `PYTHONPATH` to its v0.72.0 tag checkout). Without a sibling
+  checkout, install the released loader with `pip install fancy-conformance==0.72.0`.
+  A missing conformance suite is a **failure**, never a skip.
   `tests/conformance/test_pinned_suite_version.py` pins the fixture set, and CI
   checks out exactly that tag; a test fails if the pin and the workflow's `ref`
   disagree, so the two move together in one deliberate commit.

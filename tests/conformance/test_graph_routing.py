@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import os
 from copy import deepcopy
-from pathlib import Path
 
 import pytest
 from fancy_conformance import cases
@@ -18,10 +16,7 @@ IDS = [
     "0046-subflow-unmapped-stream",
     "0047-subflow-unmapped-both",
 ]
-ROOT = os.environ.get("FANCY_FLOW_ROUTING_CONFORMANCE_ROOT")
-ROWS = [
-    row for row in cases("flow/graph-runs", root=Path(ROOT) if ROOT else None) if row["id"] in IDS
-]
+ROWS = [row for row in cases("flow/graph-runs") if row["id"] in IDS]
 
 
 def test_all_five_shared_rows_are_required() -> None:

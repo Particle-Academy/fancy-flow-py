@@ -76,10 +76,9 @@ include = ["/src", "/tests", "/README.md", "/CHANGELOG.md", "/AGENTS.md", "/LICE
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 # The shared fixture loader, from the fancy-conformance checkout beside this
-# repository in the .agi envelope. It is not on PyPI, so it is on the path
-# rather than in the `test` group -- a group entry would send `pip install
-# --group dev` to PyPI for a name that is not there. CI checks the tag out at
-# .conformance and sets PYTHONPATH to its python/src instead.
+# repository in the .agi envelope. CI checks v0.72.0 out at .conformance and
+# sets PYTHONPATH to its python/src. Without a sibling checkout, install the
+# released fixture loader with `pip install fancy-conformance==0.72.0`.
 #
 # This replaces the private tests/conformance/loader.py this repository carried:
 # fancy-conformance's AGENTS.md asks each consumer to delete its copy when next

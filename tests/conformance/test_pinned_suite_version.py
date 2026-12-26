@@ -63,8 +63,7 @@ from fancy_conformance import version
 # CI checks out `ref: v<this>` from .github/workflows/ci.yml. Move the two
 # together, and only after re-running the tables;
 # test_ci_checks_out_the_fixture_tag_this_suite_pins fails otherwise.
-PINNED_SUITE_VERSION = "0.71.0"
-ROUTING_FIXTURE_COMMIT = "41441c3b0593a765327e85d3c3e8bcb6d839a27f"
+PINNED_SUITE_VERSION = "0.72.0"
 
 
 def test_the_pinned_fixture_version_is_the_one_on_disk(
@@ -155,11 +154,8 @@ def test_ci_checks_out_the_fixture_tag_this_suite_pins() -> None:
 
     expected = f"v{PINNED_SUITE_VERSION}"
     for name, found in refs.items():
-        # The unreleased routing rows are a separate immutable test input;
-        # every released suite and its loader keep the existing version pin.
-        wanted = [expected, ROUTING_FIXTURE_COMMIT] if name == "ci.yml" else [expected] * len(found)
-        assert found == wanted, (
+        assert found == [expected] * len(found), (
             f".github/workflows/{name} checks fancy-conformance out at {found}, but this "
-            f"suite requires {wanted}. Keep `ref: {expected}` for released suites, and move "
+            f"suite pins {PINNED_SUITE_VERSION}. Set `ref: {expected}` there, and move "
             "the pin and the ref together."
         )
