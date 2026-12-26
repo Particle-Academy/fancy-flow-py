@@ -19,8 +19,9 @@ class RunOptions:
     :param timeout_ms: stop the run after this many milliseconds. ``None``
         disables it.
     :param signal: cooperative cancellation, checked before each node.
-    :param initial_inputs: inputs seeded to entry nodes, keyed by node id then
-        port.
+    :param initial_inputs: what each entry node receives, keyed by node id: the
+        fields themselves, as a real start sends them, not wrapped in a port
+        name like ``out``.
     :param props: values for the inputs the GRAPH declares, passed BY NAME.
         ``initial_inputs`` is keyed by node id, so a caller had to know the
         trigger was called ``t`` and a rename broke every caller while the
